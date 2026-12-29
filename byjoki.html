@@ -1,1 +1,493 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BY. JOKI — Bangcayy.joki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#1f1a29;
+      --muted:#7d7689;
+      --line:#ece8f1;
+      --purple:#6f4fc4;
+      --purple-dark:#4f3399;
+      --purple-soft:#f2eefb;
+      --bg:#f7f6fa;
+      --surface:#ffffff;
+      --green:#157f63;
+      --green-soft:#e8f6f0;
+      --red:#c05656;
+      --red-soft:#fdeeee;
+      --shadow:0 10px 30px rgba(40,28,70,.07);
+      --shadow-sm:0 4px 14px rgba(40,28,70,.05);
+      --radius:18px;
+      --radius-sm:12px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, #ede6fb 0%, transparent 60%),
+        radial-gradient(700px 360px at -10% 10%, #e9f4ef 0%, transparent 55%),
+        var(--bg);
+      color:var(--ink);
+      font-family:'DM Sans',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      min-height:100vh;
+    }
+    .app-shell{max-width:1120px;margin:auto;padding:30px 28px 20px}
 
+    /* ===== TOPBAR ===== */
+    .topbar{
+      display:flex;align-items:center;gap:16px;
+      padding:10px 0 26px;border-bottom:1px solid var(--line);
+      margin-bottom:4px;
+    }
+    .brand-mark{
+      width:58px;height:58px;border-radius:18px;
+      background:linear-gradient(145deg,#7d5bd6,#5a3aa8);
+      color:#fff;display:grid;place-items:center;
+      font:800 12px/1 Manrope;letter-spacing:.6px;
+      box-shadow:0 10px 24px rgba(111,79,196,.35);
+      flex-shrink:0;
+    }
+    .eyebrow{
+      font-size:10px;letter-spacing:1.7px;font-weight:700;
+      color:var(--purple);margin:0 0 6px;text-transform:uppercase;
+    }
+    .topbar h1{font:800 23px Manrope;margin:0;letter-spacing:-.8px}
+    .topbar h1 span{color:var(--purple)}
+    .top-pill,.step-tag{
+      margin-left:auto;border:1px solid #e6dff5;
+      background:#fff;border-radius:30px;padding:8px 13px;
+      font-size:9px;font-weight:700;letter-spacing:1px;
+      color:var(--purple);white-space:nowrap;
+    }
+    .top-pill{box-shadow:var(--shadow-sm)}
+
+    /* ===== INTRO ===== */
+    .intro{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:30px 0 24px;gap:20px;
+    }
+    .intro h2{
+      font:800 clamp(24px,4vw,34px) Manrope;
+      letter-spacing:-1.3px;margin:0 0 8px;line-height:1.1;
+    }
+    .muted{color:var(--muted);font-size:13px;margin:0;line-height:1.65}
+    .week-summary{
+      min-width:215px;background:var(--surface);
+      border:1px solid var(--line);border-radius:16px;
+      padding:15px 18px;display:grid;gap:5px;
+      box-shadow:var(--shadow-sm);
+    }
+    .week-summary span,.stat-card span{
+      font-size:9px;font-weight:700;letter-spacing:1.1px;
+      color:var(--muted);text-transform:uppercase;
+    }
+    .week-summary strong{font:700 14px Manrope}
+    .week-summary small{font-size:10px;color:var(--muted)}
+
+    /* ===== PANEL ===== */
+    .panel{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:var(--radius);padding:24px;
+      margin:0 0 18px;box-shadow:var(--shadow);
+    }
+    .section-heading{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:22px;gap:12px;
+    }
+    .section-heading h3{font:800 18px Manrope;margin:0;letter-spacing:-.4px}
+    .section-heading .eyebrow{margin-bottom:5px}
+
+    /* ===== FORM ===== */
+    .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .field>span{font-size:11px;font-weight:700;color:#5e5869}
+    .field input,.field select{
+      height:44px;border:1px solid #e6e2ee;border-radius:11px;
+      background:#fff;padding:0 13px;color:var(--ink);
+      font:500 13px 'DM Sans';outline:none;width:100%;
+      transition:border-color .18s, box-shadow .18s, background .18s;
+    }
+    .field input::placeholder{color:#b3aebd}
+    .field input:hover,.field select:hover{border-color:#d3cbe6}
+    .field input:focus,.field select:focus{
+      border-color:#9c83dc;box-shadow:0 0 0 3px rgba(111,79,196,.13);
+      background:#fff;
+    }
+    .req-field{display:none}
+    .req-field.visible{display:flex}
+
+    .price-preview{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+      background:linear-gradient(180deg,#fbfaff,#f6f4fb);
+      border:1px solid var(--line);border-radius:14px;
+      padding:15px;margin-top:19px;
+    }
+    .price-preview div{
+      display:grid;gap:6px;padding:2px 12px;
+      border-right:1px solid var(--line);
+    }
+    .price-preview div:last-child{border:0}
+    .price-preview span{font-size:10px;color:var(--muted)}
+    .price-preview strong{font:800 17px Manrope;letter-spacing:-.3px}
+    .price-preview .worker-cut strong{color:var(--green)}
+
+    .form-actions{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:15px;margin-top:17px;
+    }
+    .tiny{font-size:10px}
+    .primary-btn{
+      background:linear-gradient(145deg,#7d5bd6,#5a3aa8);
+      border:0;color:#fff;border-radius:11px;
+      padding:12px 20px;font:700 12px 'DM Sans';
+      cursor:pointer;white-space:nowrap;
+      box-shadow:0 8px 18px rgba(111,79,196,.30);
+      transition:transform .18s, box-shadow .18s, filter .18s;
+    }
+    .primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(111,79,196,.38);filter:brightness(1.04)}
+    .primary-btn:active{transform:translateY(0)}
+    .form-message{font-size:11px;color:var(--green);min-height:14px;margin:10px 0 0;font-weight:600}
+
+    /* ===== STATS ===== */
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:0 0 18px}
+    .stat-card{
+      background:var(--surface);border:1px solid var(--line);
+      border-radius:16px;padding:18px 20px;display:grid;gap:7px;
+      box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+      transition:transform .18s, box-shadow .18s;
+    }
+    .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .stat-card::after{
+      content:"";position:absolute;right:-30px;top:-30px;
+      width:90px;height:90px;border-radius:50%;
+      background:radial-gradient(circle,#efe9fb,transparent 70%);
+      opacity:.9;pointer-events:none;
+    }
+    .stat-card strong{font:800 24px Manrope;letter-spacing:-.8px;position:relative;z-index:1}
+    .stat-card small{font-size:10px;color:var(--muted);position:relative;z-index:1}
+    .stat-card.highlight{
+      background:linear-gradient(160deg,#f6f2fe,#ebe2fb);
+      border-color:#e2d7f7;
+    }
+    .stat-card.highlight strong{color:var(--purple-dark)}
+    .stat-card.highlight::after{background:radial-gradient(circle,#dccdf8,transparent 70%)}
+
+    /* ===== TABLE ===== */
+    .table-wrap{overflow-x:auto;border-radius:12px}
+    table{width:100%;border-collapse:collapse;white-space:nowrap}
+    th{
+      text-align:left;color:#9992a6;font-size:9px;letter-spacing:.8px;
+      text-transform:uppercase;font-weight:700;
+      padding:0 12px 12px;border-bottom:1px solid var(--line);
+    }
+    td{
+      padding:13px 12px;border-bottom:1px solid #f3f0f6;
+      font-size:11px;color:#514b5c;
+    }
+    tbody tr{transition:background .15s}
+    tbody tr:hover{background:#faf8fd}
+    tbody tr:last-child td{border-bottom:0}
+    td strong{font-weight:700;color:var(--ink)}
+    .money{font-weight:700;color:var(--green)}
+
+    .empty{text-align:center;color:#a29baa;padding:26px 10px!important;font-size:12px}
+
+    /* ===== HISTORY TOOLS ===== */
+    .history-tools{display:flex;align-items:center;gap:12px}
+    .history-filter{display:flex;align-items:flex-end;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+    .field.compact{width:190px}
+    .field.compact input{height:38px}
+    .subtle-btn{
+      height:38px;border:1px solid var(--line);background:#fff;
+      color:#625b6d;border-radius:10px;padding:0 14px;
+      font:600 10px 'DM Sans';cursor:pointer;
+      transition:border-color .18s, color .18s, background .18s;
+      white-space:nowrap;
+    }
+    .subtle-btn:hover{border-color:#b9a8df;color:var(--purple);background:#fbfaff}
+    .delete-btn{
+      border:0;background:var(--red-soft);color:var(--red);
+      border-radius:8px;padding:7px 11px;font-size:10px;
+      font-weight:600;cursor:pointer;
+      transition:background .18s, color .18s;
+    }
+    .delete-btn:hover{background:#f9dcdc;color:#a94444}
+
+    .footnote{margin-top:13px;line-height:1.6}
+
+    /* ===== FOOTER ===== */
+    footer{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:16px 4px 6px;color:#9a94a2;font-size:10px;
+    }
+    footer span{letter-spacing:.3px}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:720px){
+      .app-shell{padding:18px 14px}
+      .intro{align-items:flex-start;flex-direction:column}
+      .week-summary{width:100%}
+      .form-grid{grid-template-columns:1fr 1fr}
+      .price-preview{grid-template-columns:1fr;gap:8px}
+      .price-preview div{border-right:0;border-bottom:1px solid var(--line);padding:8px 6px}
+      .price-preview div:last-child{border:0}
+      .form-actions{align-items:stretch;flex-direction:column}
+      .primary-btn{width:100%}
+      .stats-grid{grid-template-columns:1fr}
+      .panel{padding:18px}
+      .section-heading h3{font-size:16px}
+      .history-filter{flex-wrap:wrap}
+      .field.compact{flex:1;min-width:130px}
+      .top-pill{display:none}
+      .step-tag{font-size:8px;padding:7px 9px}
+    }
+    @media(max-width:420px){
+      .form-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">BY. JOKI</div>
+      <div>
+        <p class="eyebrow">Worker Management</p>
+        <h1>Bangcayy<span>.joki</span></h1>
+      </div>
+      <div class="top-pill">ADMIN PANEL</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Panel Rekap Worker</p>
+          <h2>Catat order. Pantau hasil.</h2>
+          <p class="muted">Simpan order worker dan hitung otomatis bagian worker sebesar 65%.</p>
+        </div>
+        <div class="week-summary">
+          <span>Periode 7 Hari</span>
+          <strong id="weekRange">—</strong>
+          <small id="weekStatus">Rekap berjalan otomatis</small>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">Input Order</p><h3>Tambah order worker</h3></div>
+          <span class="step-tag">01 / INPUT</span>
+        </div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <label class="field">
+              <span>Nama worker</span>
+              <input id="worker" type="text" placeholder="Contoh: Worker A" required>
+            </label>
+            <label class="field">
+              <span>Jenis joki</span>
+              <select id="type" required>
+                <option value="Joki gendong">Joki gendong</option>
+                <option value="Joki akun">Joki akun</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Rank</span>
+              <select id="rank" required>
+                <option value="epic">Epic</option>
+                <option value="legend">Legend</option>
+                <option value="mythic">Mythic</option>
+                <option value="honor">Honor</option>
+                <option value="glory">Glory</option>
+                <option value="immortal">Immortal</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Total bintang</span>
+              <input id="stars" type="number" min="1" step="1" value="1" required>
+            </label>
+            <label class="field req-field" id="reqField">
+              <span>Joki akun</span>
+              <select id="requestType">
+                <option value="NO REQ">NO REQ</option>
+                <option value="REQ">REQ</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Tanggal order</span>
+              <input id="orderDate" type="date" required>
+            </label>
+          </div>
+          <div class="price-preview">
+            <div><span>Harga per bintang</span><strong id="unitPrice">Rp5.000</strong></div>
+            <div><span>Total order</span><strong id="grossTotal">Rp5.000</strong></div>
+            <div class="worker-cut"><span>Bagian worker (65%)</span><strong id="workerTotal">Rp3.250</strong></div>
+          </div>
+          <div class="form-actions">
+            <p class="muted tiny">Gunakan tombol tambah untuk mencatat order lain, termasuk order dari worker yang sama.</p>
+            <button class="primary-btn" type="submit">＋ Simpan order</button>
+          </div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span>Order hari ini</span><strong id="todayOrders">0</strong><small>order tersimpan</small></article>
+        <article class="stat-card"><span>Hasil worker hari ini</span><strong id="todayPay">Rp0</strong><small>akumulasi 65%</small></article>
+        <article class="stat-card highlight"><span>Hasil worker 7 hari</span><strong id="weekPay">Rp0</strong><small id="weekOrders">0 order dalam periode</small></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">Ringkasan</p><h3>Rekap harian</h3></div>
+          <span class="step-tag">02 / HARIAN</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Order</th><th>Total kotor</th><th>Bagian worker</th></tr></thead>
+            <tbody id="dailyRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">Performa Team</p><h3>Rekap per worker</h3></div>
+          <span class="step-tag">03 / WORKER</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Worker</th><th>Jumlah order</th><th>Total bintang</th><th>Bagian worker</th></tr></thead>
+            <tbody id="workerRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">Arsip Order</p><h3>Riwayat tersimpan</h3></div>
+          <div class="history-tools"><span class="step-tag">04 / RIWAYAT</span><button id="exportBtn" class="subtle-btn" type="button">Export CSV</button></div>
+        </div>
+        <div class="history-filter">
+          <label class="field compact"><span>Filter tanggal</span><input id="filterDate" type="date"></label>
+          <label class="field compact"><span>Cari worker</span><input id="filterWorker" type="search" placeholder="Nama worker..."></label>
+          <button id="clearFilter" class="subtle-btn" type="button">Reset</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Worker</th><th>Jenis</th><th>Rank / Req</th><th>Bintang</th><th>Total</th><th>Worker 65%</th><th></th></tr></thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+        <p class="muted tiny footnote">Data disimpan di browser/perangkat ini menggunakan localStorage. Jangan hapus data browser jika ingin mempertahankan riwayat.</p>
+      </section>
+    </main>
+    <footer>BY. JOKI · Bangcayy.joki <span>Local worker recap</span></footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'bangcayy_worker_orders_v1';
+    const PRICES = { epic:5000, legend:6500, mythic:9000, honor:10500, glory:12000, immortal:15000 };
+    const WORKER_SHARE = 0.65;
+    const $ = id => document.getElementById(id);
+    let orders = loadOrders();
+
+    function loadOrders(){
+      try { const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(data) ? data : []; }
+      catch { return []; }
+    }
+    function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+    function rupiah(value){ return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value); }
+    function localDate(date = new Date()){
+      const y=date.getFullYear(), m=String(date.getMonth()+1).padStart(2,'0'), d=String(date.getDate()).padStart(2,'0');
+      return `${y}-${m}-${d}`;
+    }
+    function dateLabel(value){ return new Date(value+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
+    function escapeHTML(value){ return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function getTotals(rank, stars){ const gross=PRICES[rank]*stars; return {gross, worker:Math.round(gross*WORKER_SHARE)}; }
+
+    function updatePreview(){
+      const rank=$('rank').value, stars=Math.max(1,Number($('stars').value)||1);
+      const {gross,worker}=getTotals(rank,stars);
+      $('unitPrice').textContent=rupiah(PRICES[rank]);
+      $('grossTotal').textContent=rupiah(gross);
+      $('workerTotal').textContent=rupiah(worker);
+      const isAccount=$('type').value==='Joki akun';
+      $('reqField').classList.toggle('visible',isAccount);
+      $('requestType').disabled=!isAccount;
+    }
+    function weekStart(date){
+      const d=new Date(date+'T00:00:00'); d.setDate(d.getDate()-6); return localDate(d);
+    }
+    function inRange(order,start,end){ return order.date>=start && order.date<=end; }
+
+    function render(){
+      const today=localDate(), start=weekStart(today);
+      const thisWeek=orders.filter(o=>inRange(o,start,today));
+      const todayOrders=orders.filter(o=>o.date===today);
+      const todayPay=todayOrders.reduce((s,o)=>s+o.workerPay,0);
+      const weekPay=thisWeek.reduce((s,o)=>s+o.workerPay,0);
+      $('weekRange').textContent=`${dateLabel(start)} – ${dateLabel(today)}`;
+      $('weekStatus').textContent='7 hari terakhir (termasuk hari ini)';
+      $('todayOrders').textContent=todayOrders.length;
+      $('todayPay').textContent=rupiah(todayPay);
+      $('weekPay').textContent=rupiah(weekPay);
+      $('weekOrders').textContent=`${thisWeek.length} order dalam 7 hari`;
+
+      const daily={};
+      for(const o of orders){ if(!daily[o.date]) daily[o.date]={count:0,gross:0,pay:0}; daily[o.date].count++; daily[o.date].gross+=o.gross; daily[o.date].pay+=o.workerPay; }
+      const dailyEntries=Object.entries(daily).sort((a,b)=>b[0].localeCompare(a[0]));
+      $('dailyRows').innerHTML=dailyEntries.length?dailyEntries.map(([date,v])=>`<tr><td><strong>${dateLabel(date)}</strong></td><td>${v.count}</td><td>${rupiah(v.gross)}</td><td class="money">${rupiah(v.pay)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Belum ada order yang direkap.</td></tr>';
+
+      const workers={};
+      for(const o of orders){ const key=o.worker.toLowerCase(); if(!workers[key])workers[key]={name:o.worker,count:0,stars:0,pay:0}; workers[key].count++;workers[key].stars+=o.stars;workers[key].pay+=o.workerPay; }
+      const workerEntries=Object.values(workers).sort((a,b)=>b.pay-a.pay);
+      $('workerRows').innerHTML=workerEntries.length?workerEntries.map(w=>`<tr><td><strong>${escapeHTML(w.name)}</strong></td><td>${w.count}</td><td>${w.stars}</td><td class="money">${rupiah(w.pay)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Belum ada data worker.</td></tr>';
+
+      const filterDate=$('filterDate').value, search=$('filterWorker').value.trim().toLowerCase();
+      const filtered=orders.filter(o=>(!filterDate||o.date===filterDate)&&(!search||o.worker.toLowerCase().includes(search))).sort((a,b)=>b.createdAt-a.createdAt);
+      $('historyRows').innerHTML=filtered.length?filtered.map(o=>`<tr>
+        <td>${dateLabel(o.date)}</td><td><strong>${escapeHTML(o.worker)}</strong></td><td>${o.type}</td>
+        <td>${o.rank.toUpperCase()}${o.type==='Joki akun'?' · '+o.requestType:''}</td><td>${o.stars}</td>
+        <td>${rupiah(o.gross)}</td><td class="money">${rupiah(o.workerPay)}</td>
+        <td><button class="delete-btn" data-delete="${o.id}" type="button">Hapus</button></td></tr>`).join(''):'<tr><td colspan="8" class="empty">Riwayat tidak ditemukan.</td></tr>';
+    }
+
+    $('orderForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const worker=$('worker').value.trim(), type=$('type').value, rank=$('rank').value, stars=Math.floor(Number($('stars').value)), date=$('orderDate').value;
+      if(!worker||!date||!Number.isFinite(stars)||stars<1){$('formMessage').textContent='Lengkapi nama worker, tanggal, dan jumlah bintang.';return;}
+      const {gross,worker:workerPay}=getTotals(rank,stars);
+      orders.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),worker,type,rank,stars,date,requestType:type==='Joki akun'?$('requestType').value:'-',gross,workerPay,createdAt:Date.now()});
+      persist(); render();
+      $('formMessage').textContent=`Order ${worker} berhasil disimpan. Bagian worker: ${rupiah(workerPay)}.`;
+      $('stars').value=1; updatePreview();
+    });
+    ['type','rank','stars'].forEach(id=>$(id).addEventListener('input',updatePreview));
+    $('filterDate').addEventListener('change',render);
+    $('filterWorker').addEventListener('input',render);
+    $('clearFilter').addEventListener('click',()=>{$('filterDate').value='';$('filterWorker').value='';render();});
+    $('historyRows').addEventListener('click',e=>{
+      const button=e.target.closest('[data-delete]'); if(!button)return;
+      const order=orders.find(o=>o.id===button.dataset.delete); if(!order)return;
+      if(confirm(`Hapus order ${order.worker} tanggal ${dateLabel(order.date)}?`)){orders=orders.filter(o=>o.id!==order.id);persist();render();}
+    });
+    $('exportBtn').addEventListener('click',()=>{
+      if(!orders.length){alert('Belum ada data untuk diexport.');return;}
+      const headers=['Tanggal','Worker','Jenis','Rank','Req','Bintang','Total Kotor','Bagian Worker'];
+      const rows=orders.map(o=>[o.date,o.worker,o.type,o.rank,o.requestType,o.stars,o.gross,o.workerPay]);
+      const csv=[headers,...rows].map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekap-bangcayy.csv';a.click();URL.revokeObjectURL(url);
+    });
+    $('orderDate').value=localDate();
+    updatePreview();render();
+  </script>
+</body>
+</html>
